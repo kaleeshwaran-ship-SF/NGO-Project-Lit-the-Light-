@@ -244,3 +244,27 @@
         grid-column: auto;
     }
 }
+/* Refreshed volunteer registration layout */
+:host { --color-forest: #9b2439; --color-forest-dark: #6f192b; --color-canvas: #f7f3ef; --color-border: #e8ddd7; }
+.card-surface { border-radius: 0; box-shadow: none; }
+.card-topbar { grid-template-columns: auto 1fr; gap: 1.25rem; padding: 1rem clamp(1.25rem, 4vw, 3rem); }
+.topbar-spacer { display: none; }
+.card-title { text-align: left; color: #351d29; }
+.registration-shell { max-width: 88rem; margin: 0 auto; padding: clamp(1rem, 3vw, 3rem); }
+.registration-header { box-sizing: border-box; border: 0; border-radius: 1.25rem; background: linear-gradient(120deg, #371b2b, #6f2438); }
+.header-eyebrow { color: #ffd4b4; }
+.header-title { color: #fff; }
+.header-copy { color: #f8eae5; }
+.registration-content { gap: 1.5rem; margin-top: 1.5rem; align-items: start; }
+.choice-card { border: 0; border-radius: 1.25rem; background: #c9979b; box-shadow: none; }
+.form-card { border: 1px solid #e8ddd7; border-radius: 1.25rem; box-shadow: 0 0.75rem 2rem rgb(53 29 41 / 8%); }
+.section-heading { border-color: #e8ddd7; }
+.section-title { color: #351d29; }
+.section-copy { color: #65545b; }
+.field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.field-grid > .field-full { grid-column: 1 / -1; }
+.field-grid lightning-input, .field-grid lightning-combobox, .field-grid lightning-textarea { --slds-c-input-radius-border: 0.75rem; --slds-c-input-color-border: #cdbdb7; }
+.form-actions { border-color: #e8ddd7; }
+@media (min-width: 900px) { .registration-content { grid-template-columns: minmax(14rem, 0.8fr) minmax(0, 2fr); } .feedback-message { grid-column: 2; } }
+@media (max-width: 700px) { .field-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; } .field-grid > .field-full { grid-column: auto; } }
+.form-card { background: #fff7f5; }
