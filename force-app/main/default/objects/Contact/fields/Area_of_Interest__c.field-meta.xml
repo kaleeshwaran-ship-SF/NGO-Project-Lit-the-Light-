@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Area_of_Interest__c</fullName>
+    <label>Area of Interest</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <visibleLines>9</visibleLines>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Scribe Team</fullName>
+                <default>false</default>
+                <label>Scribe Team</label>
+            </value>
+            <value>
+                <fullName>Reading session Team</fullName>
+                <default>false</default>
+                <label>Reading session Team</label>
+            </value>
+            <value>
+                <fullName>Career Development Team</fullName>
+                <default>false</default>
+                <label>Career Development Team</label>
+            </value>
+            <value>
+                <fullName>R&amp;D Team</fullName>
+                <default>false</default>
+                <label>R&amp;D Team</label>
+            </value>
+            <value>
+                <fullName>Livelihood Team</fullName>
+                <default>false</default>
+                <label>Livelihood Team</label>
+            </value>
+            <value>
+                <fullName>Soft Skill Training Team</fullName>
+                <default>false</default>
+                <label>Soft Skill Training Team</label>
+            </value>
+            <value>
+                <fullName>Admin team</fullName>
+                <default>false</default>
+                <label>Admin team</label>
+            </value>
+            <value>
+                <fullName>Awareness &amp; Workshop Team</fullName>
+                <default>false</default>
+                <label>Awareness &amp; Workshop Team</label>
+            </value>
+            <value>
+                <fullName>IT Team</fullName>
+                <default>false</default>
+                <label>IT Team</label>
+            </value>
+            <value>
+                <fullName>Medical Team</fullName>
+                <default>false</default>
+                <label>Medical Team</label>
+            </value>
+            <value>
+                <fullName>Social Media Team</fullName>
+                <default>false</default>
+                <label>Social Media Team</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

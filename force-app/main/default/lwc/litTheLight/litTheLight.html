@@ -1,0 +1,259 @@
+<template>
+    <div class="card-surface">
+        <!-- Logo and title -->
+        <div class="card-topbar">
+            <img class="brand-logo" src={logoUrl} alt="Lit The Light logo" />
+            <h2 class="card-title">Lit the Light - Volunteer Registration</h2>
+            <span class="topbar-spacer"></span>
+        </div>
+        <div class="registration-shell">
+        <!-- Page header -->
+            <header class="registration-header">
+                <p class="header-eyebrow">LIT THE LIGHT · VOLUNTEER COMMUNITY</p>
+                <h1 class="header-title">Lend A Hand To SHED Some Light</h1>
+                <p class="header-copy">
+                    Every helping hand makes a brighter future. Choose how you would like to get involved.
+                </p>
+            </header>
+
+            <div class="registration-content">
+                <!-- Yes / May be Later choice -->
+                <section class="choice-card" aria-label="Volunteer preference">
+                    <lightning-radio-group
+                        name="joinFamily"
+                        label="Want to Be a Part of Our Family?"
+                        options={joinOptions}
+                        value={volunteer.joinFamily}
+                        data-field="joinFamily"
+                        onchange={handleChange}
+                        required>
+                    </lightning-radio-group>
+                </section>
+
+                <!-- Volunteer form (shown when Yes is selected) -->
+                <template if:true={showVolunteerForm}>
+                    <section class="form-card">
+                        <header class="section-heading">
+                            <h2 class="section-title">Volunteer Details</h2>
+                            <p class="section-copy">Tell us a little about yourself and the ways you can help.</p>
+                        </header>
+
+                        <div class="field-grid">
+                            <lightning-combobox
+                                label="Salutation"
+                                data-field="salutation"
+                                value={volunteer.salutation}
+                                options={salutationOptions}
+                                onchange={handleChange}>
+                            </lightning-combobox>
+
+                            <lightning-input
+                                type="text"
+                                label="First Name"
+                                data-field="firstName"
+                                value={volunteer.firstName}
+                                onchange={handleChange}>
+                            </lightning-input>
+
+                            <lightning-input
+                                type="text"
+                                label="Last Name"
+                                data-field="lastName"
+                                value={volunteer.lastName}
+                                required
+                                onchange={handleChange}>
+                            </lightning-input>
+
+                            <lightning-input
+                                type="tel"
+                                label="Phone"
+                                data-field="phone"
+                                value={volunteer.phone}
+                                required
+                                pattern="[0-9]{10}"
+                                message-when-pattern-mismatch="Phone must be exactly 10 digits, with no spaces."
+                                onchange={handleChange}>
+                            </lightning-input>
+
+                            <lightning-input
+                                type="email"
+                                label="Email"
+                                data-field="email"
+                                value={volunteer.email}
+                                pattern="[A-Za-z0-9._%+\x2d]+@(gmail|yahoo)\.com"
+                                message-when-pattern-mismatch="Email must be a Gmail or Yahoo address, e.g. name@gmail.com."
+                                required
+                                onchange={handleChange}>
+                            </lightning-input>
+
+                            <lightning-combobox
+                                label="Qualification"
+                                data-field="qualification"
+                                value={volunteer.qualification}
+                                options={qualificationOptions}
+                                onchange={handleChange}>
+                            </lightning-combobox>
+
+                            <lightning-combobox
+                                label="Blood Group"
+                                data-field="bloodGroup"
+                                value={volunteer.bloodGroup}
+                                options={bloodGroupOptions}
+                                onchange={handleChange}>
+                            </lightning-combobox>
+
+                            <lightning-combobox
+                                label="Gender"
+                                data-field="gender"
+                                value={volunteer.gender}
+                                options={genderOptions}
+                                onchange={handleChange}>
+                            </lightning-combobox>
+
+                            <lightning-input
+                                type="number"
+                                label="Age"
+                                data-field="age"
+                                value={volunteer.age}
+                                min="1"
+                                max="120"
+                                onchange={handleChange}>
+                            </lightning-input>
+
+                            <lightning-combobox
+                                label="Occupation"
+                                data-field="occupation"
+                                value={volunteer.occupation}
+                                options={occupationOptions}
+                                onchange={handleChange}>
+                            </lightning-combobox>           
+
+                            <lightning-checkbox-group
+                                class="field-full area-group"
+                                label="Area of Interest"
+                                name="areaOfInterest"
+                                data-field="areaOfInterest"
+                                options={areaOfInterestOptions}
+                                value={volunteer.areaOfInterest}
+                                required
+                                onchange={handleAreaChange}>
+                            </lightning-checkbox-group>
+
+                            <lightning-combobox
+                                label="Mailing City"
+                                dropdown-alignment="bottom-left"
+                                data-field="mailingCity"
+                                value={volunteer.mailingCity}
+                                options={mailingCity}
+                                required
+                                message-when-value-missing="Please select your City."
+                                onchange={handleChange}>
+                            </lightning-combobox>
+
+                            <lightning-combobox
+                                label="Mailing State/Province"
+                                dropdown-alignment="bottom-left"
+                                data-field="mailingState"
+                                value={volunteer.mailingState}
+                                options={stateOptions}
+                                required
+                                message-when-value-missing="Please select your State/Province."
+                                onchange={handleChange}>
+                            </lightning-combobox>
+
+                            <lightning-input
+                                type="text"
+                                label="Mailing Zip/Postal Code"
+                                data-field="mailingPostalCode"
+                                value={volunteer.mailingPostalCode}
+                                pattern="[0-9]{6}"
+                                message-when-pattern-mismatch="Postal code must be exactly 6 digits."
+                                required
+                                onchange={handleChange}>
+                            </lightning-input>
+                        </div>
+
+                        <div class="form-actions">
+                            <lightning-button
+                                variant="brand"
+                                label="Submit Volunteer Details"
+                                disabled={isSubmitting}
+                                onclick={handleSubmit}>
+                            </lightning-button>
+                        </div>
+                    </section>
+                </template>
+
+                <!-- Future volunteer form (shown when May be Later is selected) -->
+                <template if:true={showFutureVolunteerForm}>
+                    <section class="form-card">
+                        <header class="section-heading">
+                            <h2 class="section-title">Future Volunteer Details</h2>
+                            <p class="section-copy">
+                                Thank you for your interest! Please share your details so we can connect with you when you are ready to volunteer.
+                            </p>
+                        </header>
+
+                        <div class="field-grid">
+                            <lightning-input
+                                type="text"
+                                label="Name"
+                                data-field="name"
+                                value={futureVolunteer.name}
+                                onchange={handleFutureVolunteerChange}
+                                required>
+                            </lightning-input>
+
+                            <lightning-input
+                                type="tel"
+                                label="Mobile Number"
+                                data-field="mobileNumber"
+                                value={futureVolunteer.mobileNumber}
+                                onchange={handleFutureVolunteerChange}
+                                required>
+                            </lightning-input>
+
+                            <lightning-textarea
+                                class="field-full"
+                                label="Address"
+                                data-field="address"
+                                value={futureVolunteer.address}
+                                onchange={handleFutureVolunteerChange}
+                                required>
+                            </lightning-textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <lightning-button
+                                variant="brand"
+                                label="Save for Later"
+                                disabled={isSubmitting}
+                                onclick={handleSubmit}>
+                            </lightning-button>
+
+                            <lightning-button
+                                class="clear-button"
+                                label="Clear"
+                                disabled={isSubmitting}
+                                onclick={handleClear}>
+                            </lightning-button>
+                        </div>
+                    </section>
+                </template>
+
+                <!-- Success and error messages -->
+                <template if:true={successMessage}>
+                    <div class="feedback-message success-message" role="status">
+                        {successMessage}
+                    </div>
+                </template>
+
+                <template if:true={errorMessage}>
+                    <div class="feedback-message error-message" role="alert">
+                        {errorMessage}
+                    </div>
+                </template>
+            </div>
+        </div>
+    </div>
+</template>

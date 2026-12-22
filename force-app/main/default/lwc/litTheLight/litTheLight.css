@@ -1,0 +1,246 @@
+:host {
+    --color-forest: #b71c1c;
+    --color-forest-dark: #8e1515;
+    --color-canvas: #f8d3cf;
+    --color-border: #ecc4c0;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    background: var(--color-canvas);
+}
+
+.card-surface {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background: var(--color-canvas);
+    box-shadow: 0 0.5rem 1.75rem rgb(90 20 20 / 10%);
+}
+
+.card-topbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem clamp(1rem, 2.5vw, 2.75rem);
+    background: #fff;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.brand-logo {
+    justify-self: start;
+    height: 4rem;
+    width: auto;
+}
+
+.card-title {
+    margin: 0;
+    text-align: center;
+    font-size: clamp(1.15rem, 2.4vw, 1.75rem);
+    font-weight: 700;
+    color: #4a1f1c;
+}
+
+.area-group {
+    --slds-c-checkbox-color-border: #cf9f9a;
+}
+
+.registration-shell {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: calc(100vh - 5rem);
+    padding: clamp(1rem, 2.5vw, 2.75rem);
+    background: var(--color-canvas);
+}
+
+.registration-header {
+    width: 100%;
+    padding: clamp(1.5rem, 3.5vw, 3rem);
+    border: 1px solid #e8bdb8;
+    border-left: 0.4rem solid var(--color-forest);
+    border-radius: 1.25rem;
+    background: #fdeceb;
+}
+
+.header-eyebrow {
+    margin: 0 0 0.7rem;
+    color: var(--color-forest);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.header-title {
+    margin: 0;
+    color: #4a1f1c;
+    font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.header-copy {
+    max-width: 55rem;
+    margin: 0.8rem 0 0;
+    color: #7a4743;
+    font-size: 1.05rem;
+    line-height: 1.65;
+}
+
+.registration-content {
+    display: grid;
+    width: 100%;
+    gap: 1.35rem;
+    margin-top: 1.35rem;
+}
+
+.choice-card,
+.form-card {
+    box-sizing: border-box;
+    width: 100%;
+    padding: clamp(1.25rem, 2.5vw, 2.25rem);
+    border: 1px solid var(--color-border);
+    border-radius: 1.25rem;
+    background: #fff;
+    box-shadow: 0 0.25rem 1rem rgb(90 20 20 / 6%);
+}
+
+.choice-card {
+    border-left: 0.35rem solid #d2a44c;
+}
+
+.choice-card lightning-radio-group {
+    font-size: 1.05rem;
+}
+
+.section-heading {
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid #f1dcd9;
+}
+
+.section-title {
+    margin: 0;
+    color: #4a1f1c;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.section-copy {
+    margin: 0.45rem 0 0;
+    color: #7a4743;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1.75rem;
+    align-items: start;
+}
+
+.field-grid > * {
+    min-width: 0;
+}
+
+.field-grid > .field-full {
+    grid-column: 1 / -1;
+}
+
+.field-grid lightning-input,
+.field-grid lightning-combobox,
+.field-grid lightning-textarea {
+    font-size: 1.05rem;
+    --slds-c-input-font-size: 1.05rem;
+    --slds-c-input-spacing-horizontal: 1rem;
+    --slds-c-input-radius-border: 0.5rem;
+    --slds-c-input-color-border: #cf9f9a;
+    --slds-c-input-color-border-focus: var(--color-forest);
+    --slds-c-input-shadow-focus: 0 0 0 2px rgb(183 28 28 / 16%);
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1.8rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid #f1dcd9;
+}
+
+.form-actions lightning-button {
+    font-size: 1rem;
+    --slds-c-button-brand-color-background: var(--color-forest);
+    --slds-c-button-brand-color-background-hover: var(--color-forest-dark);
+    --slds-c-button-brand-color-border: var(--color-forest);
+    --slds-c-button-brand-color-border-hover: var(--color-forest-dark);
+}
+
+.clear-button {
+    --slds-c-button-neutral-color-border: #cf9f9a;
+    --slds-c-button-neutral-color-text: var(--color-forest);
+}
+
+.feedback-message {
+    padding: 1.1rem 1.25rem;
+    border: 1px solid;
+    border-radius: 0.65rem;
+    font-size: 1rem;
+    line-height: 1.55;
+}
+
+.success-message {
+    border-color: #e8a9a3;
+    color: #8e1515;
+    background: #fdecea;
+}
+
+.error-message {
+    border-color: #edc1b9;
+    color: #7b2c20;
+    background: #fff3f0;
+}
+
+@media (min-width: 1200px) {
+    .field-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.75rem 2rem;
+    }
+
+    .field-grid > .field-full {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 700px) {
+    .brand-logo {
+        height: 3rem;
+    }
+
+    .registration-shell {
+        padding: 0.75rem;
+    }
+
+    .registration-header,
+    .choice-card,
+    .form-card {
+        padding: 1.1rem;
+    }
+
+    .registration-content {
+        gap: 0.9rem;
+        margin-top: 0.9rem;
+    }
+
+    .field-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .field-grid > .field-full {
+        grid-column: auto;
+    }
+}
